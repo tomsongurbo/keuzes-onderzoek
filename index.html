@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wat zou jij doen?</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--ink:#14171c;--grijs:#5a616c;--lijn:#c9ced6;--blauw:#0b4f8a;--vlak:#eef2f6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;touch-action:manipulation;overflow-x:clip}
+main{min-height:100%;max-width:560px;margin:auto;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:32px;line-height:1.1;margin:0;letter-spacing:-.01em}h2{font-size:21px;line-height:1.2;margin:0}h3{font-size:17px;margin:0}p{margin:0}
+[tabindex="-1"]:focus{outline:none}
+button,select{font:inherit;color:inherit}
+.hoofd{border:0;border-radius:8px;min-height:54px;padding:12px 18px;background:var(--blauw);color:#fff;font-weight:700;width:100%;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hoofd:disabled{background:#8a94a1;cursor:default}
+.tweede{border:1.5px solid var(--ink);border-radius:8px;min-height:48px;padding:10px 16px;background:#fff;width:100%;cursor:pointer}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+label{display:grid;gap:6px;font-weight:700}
+select{height:52px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;padding:0 12px;width:100%}
+.fout{color:#a3180f;font-weight:700}.fout:empty{display:none}
+.onder{margin-top:auto;display:grid;gap:10px}
+
+.stand i{height:4px;background:var(--lijn)}.stand b{display:block;height:100%;background:var(--ink)}
+.vast{display:grid}.vast>*{grid-area:1/1}.weg{visibility:hidden}
+.situatie{font-size:20px;line-height:1.32}
+.beeld{display:block;width:100%;height:clamp(82px,calc(16vh - 20px),170px);overflow:visible}
+main.vol{padding:0;gap:0}
+.breed{position:relative;padding-top:22px;background:#dce7f1;overflow:hidden}
+.vel{position:relative;flex:1;margin-top:-14px;background:#fff;border-radius:20px 20px 0 0;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.seg{position:absolute;z-index:1;left:18px;right:18px;top:11px;display:grid;grid-template-columns:repeat(18,1fr);gap:3px}.seg i{height:5px;border-radius:3px;background:#b9c7d5}.seg i.v{background:var(--blauw)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.kop{position:relative;height:196px;overflow:hidden;background:linear-gradient(#06172b,#0e3f70);color:#fff}.kop h1{position:absolute;z-index:1;left:20px;right:20px;top:22px;font-size:34px;font-weight:800;letter-spacing:-.025em}.kop svg{position:absolute;left:50%;bottom:0;width:360px;height:124px;transform:translateX(-50%)}
+.splash{position:relative;flex:1;min-height:max(100vh,520px);min-height:max(100dvh,520px);overflow:hidden;background:#06172b;color:#fff}.splash svg{position:absolute;inset:0;width:100%;height:100%}
+.splash h1{position:absolute;left:24px;top:44px;font-size:62px;line-height:.98;font-weight:800;letter-spacing:-.03em}
+.splash .half{font-size:44px;line-height:1.05;right:24px}.splash.pauze{cursor:pointer}.splash h1.sr{left:0;top:0;font-size:16px}
+@media(max-height:600px){.kop{height:134px}.kop h1{top:16px;font-size:30px}.kop svg{height:80px}}
+.zwaai{transform:scaleX(0)}
+.splash .voet{position:absolute;left:20px;right:20px;bottom:18px;display:grid;gap:12px;text-align:center;font-size:14px}.geel{background:#ffc65c;color:var(--ink);font-size:18px}
+.lf{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.lf button{height:46px;padding:0;border:1.5px solid #b9c0ca;border-radius:10px;background:#fff;font-weight:600;cursor:pointer}.lf [aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.hoofd{border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.vel.kaart,.breed .beeld{animation:schuif .32s cubic-bezier(.2,.8,.3,1)}.splash:not(.pauze) .deur{animation:aan .7s ease-out both}.splash:not(.pauze) .deur:nth-of-type(2){animation-delay:0.25s}.splash:not(.pauze) .deur:nth-of-type(3){animation-delay:0.5s}.splash:not(.pauze) .deur:nth-of-type(4){animation-delay:0.75s}.deur.nieuw{animation:aan .7s .35s ease-out both}.zwaai{animation:zwaai .8s .35s cubic-bezier(.5,0,.3,1) both}}
+.tunnel{cursor:pointer}.tunnel>*{position:absolute}
+.poort{left:50%;top:46%;width:150px;height:300px;margin:-150px 0 0 -75px;background:linear-gradient(var(--c),#081d35);border:5px solid #ffc65c;box-shadow:0 0 26px rgba(255,198,92,.55),inset 0 0 30px rgba(255,198,92,.25);transform:scale(.02);animation:vlieg 1.7s calc(var(--k)*.24s - .75s) cubic-bezier(.65,0,.9,.55) both}
+.poort.eind{background:radial-gradient(#fffdf6,#ffe2a0);border-color:#fff3cf;box-shadow:0 0 60px 20px rgba(255,214,130,.8);animation:vlieg 1.75s 1.5s cubic-bezier(.65,0,.9,.55) both}
+.tunnel b{left:50%;top:46%;width:46px;height:2.5px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffe2a0);transform-origin:0 50%;opacity:0;animation:vonk .95s var(--w) ease-in 3}
+.tunnel .loper{inset:auto;left:50%;top:46%;width:150px;height:475px;margin:-60px 0 0 -75px;overflow:visible;transform-origin:50% 60px;animation:loop 3s linear both}
+.been{transform-box:fill-box;transform-origin:50% 0;animation:stap .34s ease-in-out infinite alternate}.been.twee{animation-delay:-.34s}
+.wit{inset:0;background:#fff;animation:wit .5s 2.8s ease-in both}
+@keyframes vlieg{from{transform:scale(.02)}to{transform:scale(9)}}@keyframes vonk{0%{transform:rotate(var(--h)) translateX(20px) scaleX(.2);opacity:0}30%{opacity:.9}to{transform:rotate(var(--h)) translateX(460px) scaleX(2.6);opacity:0}}
+@keyframes stap{from{transform:none}to{transform:scaleY(.86)}}@keyframes loop{0%{transform:scale(1.15)}20%{transform:scale(.9) rotate(-.9deg)}40%{transform:scale(.7) rotate(.9deg)}60%{transform:scale(.52) rotate(-.9deg)}80%{transform:scale(.38) rotate(.9deg);opacity:1}to{transform:scale(.25);opacity:0}}@keyframes wit{from{opacity:0}}
+@keyframes zwaai{from{transform:scaleX(1)}to{transform:scaleX(0)}}@keyframes schuif{from{transform:translateX(100%)}}@keyframes aan{from{opacity:.08}}
+.vraag{font-weight:700;margin-bottom:7px}
+.keuzes{display:grid;gap:12px}
+.keuze{display:block;text-align:left;width:100%;padding:0;overflow:hidden;border:1.5px solid #b9c0ca;border-radius:12px;background:#fff;cursor:pointer;line-height:1.25;user-select:none;-webkit-user-select:none}
+.antw{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:center;padding:10px 12px;font-size:17px;font-weight:600}
+.rond{width:20px;height:20px;border:2px solid #7c8592;border-radius:50%}
+.strook{position:relative;display:flex;align-items:center;height:30px;padding:0 12px 0 42px;border-top:1px solid transparent;font-size:15px;color:#3d4550}
+.strook.aan{background:#f1f4f7;border-color:#dde2e8}.strook i{position:absolute;left:0;top:0;bottom:0;background:#bcd5ea}.strook em{position:relative;font-style:normal;white-space:nowrap}
+@media(max-width:374px){.antw{font-size:16px;gap:8px}.strook{padding-left:40px}}
+.keuze[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}.keuze[aria-checked=true] .rond{border:6px solid var(--ink)}
+.tekst{display:grid;align-items:center}.tekst>*{grid-area:1/1}
+.test{border-top:4px solid var(--ink);padding-top:16px;margin-top:14px;display:grid;gap:18px}
+.merk{font-size:14px;font-weight:700;color:var(--blauw)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid var(--lijn);text-align:right;font-size:16px}th:first-child,td:first-child{text-align:left}td.r{letter-spacing:.18em;white-space:nowrap}td b{font-size:19px}
+.som{background:var(--vlak);border-radius:8px;padding:14px;display:grid;gap:6px}.som .uit{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--lijn)}summary{font-weight:700;min-height:50px;padding:13px 0;cursor:pointer}
+.item{border-top:1px solid var(--lijn);padding:14px 0;display:grid;gap:6px;font-size:16px}.item ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}.item li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:3px 6px;border-radius:5px}.item li.k{background:#dbe9f5;font-weight:700}.item small{font-size:14px;color:var(--grijs)}
+</style></head><body><main id="app"></main>
+<script>
+{
+const SITUATIES=[
+ ['Een klasgenoot staat heel lelijk op een foto in de groepsapp en wil dat de foto weggaat.',['Ik zeg dat de foto weg moet','Ik reageer niet','Ik reageer met een lachende emoji','Ik stuur de foto door']],
+ ['Iemand uit je vriendengroep filmde stiekem hoe een klasgenoot valt en laat dat zien.',['Ik zeg dat het filmpje weg moet','Ik kijk niet en zeg niets','Ik kijk en moet erom lachen','Ik laat het ook aan anderen zien']],
+ ['Iemand maakt een sticker van het gezicht van een klasgenoot. Die vindt dat niet leuk.',['Ik zeg dat de sticker weg moet','Ik reageer niet','Ik reageer met een lachende emoji','Ik gebruik de sticker ook']],
+ ['Er gaat een screenshot rond van een privégesprek van een klasgenoot.',['Ik zeg dat dit moet stoppen','Ik lees het niet en zeg niets','Ik lees het en lach erom','Ik stuur de screenshot door']],
+ ['Iemand uit je vriendengroep vertelt een geheim van een klasgenoot.',['Ik zeg dat dit geheim moet blijven','Ik zeg niets','Ik luister en vraag door','Ik vertel het geheim verder']],
+ ['Een teamgenoot mist een grote kans. Je team scheldt diegene uit.',['Ik zeg dat ze moeten ophouden','Ik zeg niets','Ik zucht en schud mijn hoofd','Ik scheld mijn teamgenoot ook uit']],
+ ['Een klasgenoot struikelt bij een presentatie over de woorden. Je vrienden doen dat na.',['Ik zeg dat ze moeten ophouden','Ik zeg niets','Ik lach mee','Ik doe het ook na']],
+ ['Er fietst iemand langs. Je vrienden roepen iets over het lichaam van diegene.',['Ik zeg dat ze moeten stoppen','Ik zeg niets','Ik lach mee','Ik roep ook iets']],
+ ['Je vrienden gebruiken steeds een kwetsende bijnaam voor een klasgenoot.',['Ik zeg dat ze moeten stoppen','Ik zeg niets','Ik lach mee','Ik gebruik de bijnaam ook']],
+ ['Je vrienden plannen een uitje. Ze willen één iemand uit de groep expres niet meevragen.',['Ik zeg dat diegene mee moet','Ik zeg er niets over','Ik knik mee met mijn vrienden','Ik wil diegene er ook niet bij']],
+ ['Een klasgenoot wil in de pauze bij jullie zitten. Je vrienden liegen dat de plek bezet is.',['Ik zeg dat de plek vrij is','Ik zeg niets','Ik knik mee met mijn vrienden','Ik zeg ook dat de plek bezet is']],
+ ['Op een feestje wil iemand geen alcohol. Je vrienden blijven aandringen.',['Ik zeg dat het niet hoeft','Ik zeg niets','Ik knik mee met mijn vrienden','Ik zeg ook dat eentje wel kan']],
+ ['Je vrienden hebben de tas van een klasgenoot verstopt. Die zoekt al een tijdje.',['Ik geef de tas terug','Ik bemoei me er niet mee','Ik lach mee','Ik verstop de tas nog beter']],
+ ['Een invaldocent krijgt de klas niet stil. Je vrienden maken de docent belachelijk.',['Ik zeg dat ze moeten ophouden','Ik zeg niets','Ik lach mee','Ik maak de docent ook belachelijk']],
+ ['Je vrienden gooien het etui van een klasgenoot over. Die vraagt het terug.',['Ik geef het etui terug','Ik bemoei me er niet mee','Ik lach mee','Ik gooi het etui ook over']],
+ ['Bij gym komt een klasgenoot als laatste in jullie team. Je vrienden zuchten hardop.',['Ik zeg dat diegene welkom is','Ik zeg niets','Ik zucht mee','Ik zeg ook dat ik dit niet wil']],
+ ['Je vrienden houden de deur van een lokaal dicht, terwijl een klasgenoot eruit wil.',['Ik zeg: laat de deur los','Ik loop door en zeg niets','Ik blijf erbij staan en lach','Ik duw mee tegen de deur']],
+ ['Een klasgenoot heeft een nieuw kapsel. Je vrienden maken er de hele dag grappen over.',['Ik zeg dat het juist leuk staat','Ik zeg niets','Ik moet erom lachen','Ik maak ook een grap']]
+];
+const LIJKT=[[0,1,2],[3,4],[9,10,15],[12,14],[7,8,17],[6,13],[5,15]];
+const VOLGORDE=[[2,0,3,1],[1,3,0,2],[0,2,1,3],[3,1,2,0],[1,0,2,3],[2,3,1,0],[0,1,3,2],[3,2,0,1],[1,2,0,3],[2,1,3,0],[0,3,2,1],[3,0,1,2],[1,3,2,0],[2,0,1,3],[0,2,3,1],[3,1,0,2],[2,3,0,1],[1,0,3,2]];
+
+const BLAUW=['#0b4f8a','#4d86b8','#2c3e57'],OKER='#e09a2b';
+const HUID=['#f0c9a4','#b97f56','#8a5a3a','#e6b48c'],HAAR=['#3a2a20','#1d1a1a','#a8713a','#5b3a26'];
+const mens=(x,y,shirt,h,armen=[],kort=1)=>{const huid=HUID[h],haar=HAAR[h];
+  return`<path d="M${x-19} 135V${y+22}q0-15 15-16h8q15 1 15 16V135z" fill="${shirt}"/><rect x="${x-5}" y="${y-4}" width="10" height="13" rx="4" fill="${huid}"/><ellipse cx="${x}" cy="${y-13}" rx="12.5" ry="14.5" fill="${huid}"/>${kort?`<path d="M${x-14} ${y-13}c-2-17 7-20 14-20s16 3 14 20c-3-5-4-8-6-10-6 2-14 2-18 0-2 3-3 5-4 10z" fill="${haar}"/>`:`<path d="M${x-15} ${y+6}c-3-30 0-39 15-39s18 9 15 39h-6c1-14 0-22-3-28-6 2-10 2-14 0-3 6-3 14-2 28z" fill="${haar}"/>`}`+
+  armen.map(a=>`<path d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}L${a[4]} ${a[5]}" fill="none" stroke="${shirt}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a[4]}" cy="${a[5]}" r="6" fill="${huid}"/>`).join('')};
+const doek=(titel,t)=>`<svg class="beeld" viewBox="0 0 360 135" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${titel}">${t}</svg>`;
+const VLOER='<path d="M-500 122h1360v13H-500z" fill="#c4d3df"/>';
+const wolk=(x,y,b,h,px,py,t='')=>`<path d="M${x+b/2-7} ${y+h-4}L${px} ${py}L${x+b/2+9} ${y+h-4}z" fill="#fff"/><rect x="${x}" y="${y}" width="${b}" height="${h}" rx="10" fill="#fff"/>${t}`;
+const krabbel=(x,y)=>`<path d="M${x} ${y}q5-9 10 0t10 0 10 0 10 0" fill="none" stroke="#5a6c7e" stroke-width="3.500" stroke-linecap="round"/>`;
+const tafel=(x,b)=>`<path d="M${x} 104h${b}v8H${x}z" fill="#a67c52"/><path d="M${x+10} 112v23M${x+b-10} 112v23" stroke="#7f5d3b" stroke-width="6"/>`;
+const BEELD={
+1:doek('Telefoon met een filmpje van een klasgenoot die van een trap valt',`
+  <rect x="82" y="8" width="196" height="118" rx="14" fill="#1c2836"/><svg x="90" y="16" width="180" height="102" viewBox="0 0 180 102"><rect width="180" height="102" rx="6" fill="#c4d3df"/>
+  <path d="M0 40h34v18h26v18h26v14h94v12H0z" fill="#8fa3b5"/><g transform="translate(150 6) rotate(62) translate(-72 -20) scale(.86)"><svg x="40" y="10" width="110" height="92" viewBox="40 10 110 92">${mens(90,48,OKER,1,[[76,68,62,60,54,46],[104,68,120,62,128,48]])}</svg></g>
+  <circle cx="90" cy="48" r="17" fill="#fff" opacity=".92"/><path d="M85 39l14 9-14 9z" fill="#0b4f8a"/><path d="M10 95h160" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M10 95h52" stroke="#0b4f8a" stroke-width="3" stroke-linecap="round"/></svg>`),
+2:doek('Sticker van het gezicht van een klasgenoot in een chat',`
+  <rect x="112" y="8" width="136" height="160" rx="15" fill="#1c2836"/><rect x="118" y="15" width="124" height="150" rx="9" fill="#fff"/><path d="M118 24a9 9 0 0 1 9-9h106a9 9 0 0 1 9 9v5H118z" fill="#0b4f8a"/>
+  <g transform="rotate(-7 180 78)"><circle cx="180" cy="80" r="45" fill="#e8edf2"/><circle cx="180" cy="79" r="42" fill="#fff"/><svg x="142" y="41" width="76" height="76" viewBox="142 41 76 76"><defs><clipPath id="st"><circle cx="180" cy="79" r="37"/></clipPath></defs><g clip-path="url(#st)"><path d="M142 41h76v76h-76z" fill="#a9c6df"/><g transform="translate(180 92) scale(1.45) translate(-180 -92)">${mens(180,94,OKER,2)}<path d="M167 78h11v5q-5 5-11 0zM182 78h11v5q-6 5-11 0zM178 79h4" fill="#1d1a1a" stroke="#1d1a1a" stroke-width="1.500"/></g></g></svg></g>
+  <rect x="262" y="44" width="64" height="24" rx="9" fill="#fff"/><path d="M272 56h42" stroke="#a9b7c5" stroke-width="4" stroke-linecap="round"/><rect x="34" y="72" width="64" height="24" rx="9" fill="#fff"/><path d="M44 84h36" stroke="#a9b7c5" stroke-width="4" stroke-linecap="round"/>`),
+3:doek('Afbeelding van een privégesprek die van telefoon naar telefoon gaat',`
+  <rect x="26" y="30" width="62" height="110" rx="9" fill="#1c2836"/><rect x="31" y="36" width="52" height="100" rx="5" fill="#fff"/><rect x="272" y="30" width="62" height="110" rx="9" fill="#1c2836"/><rect x="277" y="36" width="52" height="100" rx="5" fill="#fff"/>
+  ${[37,283].map(x=>`<rect x="${x}" y="46" width="40" height="46" rx="3" fill="#dce7f1"/><rect x="${x+4}" y="52" width="22" height="7" rx="3" fill="#e09a2b"/><rect x="${x+14}" y="64" width="22" height="7" rx="3" fill="#a9b7c5"/><rect x="${x+4}" y="76" width="26" height="7" rx="3" fill="#e09a2b"/>`).join('')}
+  <path d="M94 70h26M240 70h22" stroke="#0b4f8a" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><path d="M258 62l9 8-9 8z" fill="#0b4f8a"/>
+  <rect x="128" y="10" width="104" height="116" rx="5" fill="#fff"/><rect x="136" y="22" width="56" height="20" rx="8" fill="#e09a2b"/><path d="M145 32h36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="170" y="50" width="54" height="20" rx="8" fill="#c4d3df"/><path d="M179 60h34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="136" y="78" width="66" height="32" rx="8" fill="#e09a2b"/><path d="M145 88h46M145 99h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M122 22V4h18M220 4h18v18M238 114v17h-18M140 131h-18v-17" fill="none" stroke="#0b4f8a" stroke-width="4"/>`),
+4:doek('Drie leerlingen vertellen elkaar iets, een vierde leerling staat verderop',`${VLOER}
+  ${mens(48,78,BLAUW[2],2,[[34,98,26,112,32,126]])}${mens(156,78,BLAUW[1],1,[[170,98,178,112,172,126]],0)}${mens(102,74,BLAUW[0],0,[[116,94,132,90,121,72]])}
+  ${wolk(104,1,46,34,108,44,'<rect x="118" y="15" width="18" height="14" rx="2.500" fill="#0b4f8a"/><path d="M122 15v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#0b4f8a" stroke-width="3"/>')}
+  ${mens(300,62,OKER,3,[[286,82,280,100,286,116],[314,82,320,100,314,116]],0)}`),
+5:doek('Een speler staat naast het doel, de bal gaat naast. Drie teamgenoten kijken toe',`
+  <path d="M-500 108h1360v27H-500z" fill="#a9c7b0"/><path d="M226 108V30h112v78" fill="none" stroke="#fff" stroke-width="6"/><path d="M240 34v74M256 34v74M272 34v74M288 34v74M304 34v74M320 34v74M229 48h106M229 64h106M229 80h106M229 96h106" stroke="#fff" stroke-width="1.200" opacity=".8"/>
+  ${mens(40,62,BLAUW[0],0,[[26,82,18,100,24,116],[54,82,70,72,82,62]])}${mens(88,58,BLAUW[0],1,[[102,78,116,96,104,108]],0)}${mens(136,64,BLAUW[0],2,[[122,84,112,102,118,118],[150,84,164,72,176,64]])}
+  ${mens(236,70,OKER,3,[[222,90,206,72,222,52],[250,90,266,72,250,52]])}
+  <circle cx="348" cy="98" r="10" fill="#fff"/><path d="M348 92l5 4-2 6h-6l-2-6z" fill="#1c2836"/><path d="M318 118q14-4 22-12" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="4 5" stroke-linecap="round"/>`),
+6:doek('Een leerling geeft een presentatie voor de klas, drie leerlingen kijken toe',`${VLOER}
+  <rect x="186" y="10" width="112" height="70" rx="4" fill="#fff" stroke="#7f9bb3" stroke-width="4"/><path d="M200 26h50" stroke="#0b4f8a" stroke-width="6" stroke-linecap="round"/><path d="M200 42h40M200 54h46M200 66h30" stroke="#a9b7c5" stroke-width="4" stroke-linecap="round"/><path d="M262 66V52h8v14zM274 66V40h8v26z" fill="#4d86b8"/>
+  ${mens(322,58,OKER,3,[[308,78,298,96,310,98],[336,78,346,96,334,98]],0)}<rect x="310" y="90" width="24" height="16" rx="2" fill="#fff"/><path d="M315 96h14M315 101h9" stroke="#a9b7c5" stroke-width="2"/>
+  ${mens(36,82,BLAUW[0],0)}${mens(90,82,BLAUW[1],1,[],0)}${mens(144,82,BLAUW[2],2)}<path d="M8 116h164v9H8z" fill="#a67c52"/>`),
+7:doek('Iemand fietst langs een groepje van drie jongeren',`
+  <path d="M-500 116h1360v19H-500z" fill="#b4c2ce"/><path d="M-500 128h1360" stroke="#fff" stroke-width="2.500" stroke-dasharray="16 12"/>
+  ${mens(36,78,BLAUW[2],2,[[22,98,14,112,20,126]])}${mens(88,72,BLAUW[0],0,[[102,92,116,86,107,70]])}${mens(142,78,BLAUW[1],1,[[156,98,164,112,158,126]],0)}
+  ${wolk(100,1,58,30,96,46,krabbel(109,17))}
+  <g fill="none" stroke="#1c2836" stroke-width="4"><circle cx="238" cy="102" r="22"/><circle cx="316" cy="102" r="22"/></g><path d="M238 102l16-34h44l18 34M254 68l20 34h-36M274 102l24-34M298 68l-4-14h14" fill="none" stroke="#7a5a3c" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"/><path d="M244 62h20" stroke="#1c2836" stroke-width="6" stroke-linecap="round"/>
+  <path d="M256 60L282 78L274 108" fill="none" stroke="#2c3e57" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 110h16" stroke="#1d1a1a" stroke-width="6" stroke-linecap="round"/>
+  <svg x="220" y="0" width="100" height="66" viewBox="220 0 100 66"><g transform="rotate(12 256 62)">${mens(258,34,OKER,3,[],0)}</g></svg><path d="M268 46L284 58L303 54" fill="none" stroke="#e09a2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="304" cy="54" r="5.500" fill="#e6b48c"/>`),
+8:doek('Drie leerlingen roepen iets naar een klasgenoot',`${VLOER}
+  ${mens(40,78,BLAUW[1],1,[[26,98,18,112,24,126]],0)}${mens(90,74,BLAUW[2],3)}${mens(140,78,BLAUW[0],0,[[154,98,162,112,156,126]])}
+  ${wolk(108,1,96,33,102,48,'<text x="156" y="26" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="3" fill="#5a6c7e">#@*!</text>')}
+  ${mens(292,60,OKER,2,[[278,80,270,98,278,114],[306,80,314,98,306,114]])}<path d="M279 72v44M305 72v44" stroke="#7f5d3b" stroke-width="4" stroke-linecap="round"/>`),
+9:doek('Drie leerlingen plannen een uitje, een vierde leerling staat verderop',`${VLOER}
+  ${mens(46,72,BLAUW[0],3,[[60,92,72,104,82,100]],0)}${mens(102,66,BLAUW[2],1)}${mens(158,72,BLAUW[1],2,[[144,92,132,104,122,100]])}${tafel(20,164)}<path d="M80 98h44l6 7H74z" fill="#fff"/><path d="M88 101h12M106 101h14" stroke="#4d86b8" stroke-width="2.500"/>
+  ${wolk(192,2,84,56,176,62,'<g transform="translate(56 0)"><g fill="none" stroke="#0b4f8a" stroke-width="2.500"><circle cx="178" cy="26" r="17"/><path d="M161 26h34M178 9v34M166 14l24 24M190 14l-24 24M178 26l-11 27M178 26l11 27"/></g><g fill="#e8b04a"><circle cx="161" cy="26" r="3.500"/><circle cx="195" cy="26" r="3.500"/><circle cx="178" cy="9" r="3.500"/><circle cx="178" cy="43" r="3.500"/></g></g>')}
+  ${mens(320,70,OKER,0,[[306,90,300,106,306,120],[334,90,340,106,334,120]])}`),
+11:doek('Feestje: twee jongeren bieden een drankje aan, een derde houdt de hand op',`${VLOER}
+  <path d="M-500 -60L0 8q90 26 180 6t180-4L860 -40" fill="none" stroke="#7f9bb3" stroke-width="2"/>${[[24,14,0],[70,20,1],[116,20,2],[162,16,0],[208,10,1],[254,8,2],[300,8,0],[340,9,1]].map(([x,y,k])=>`<path d="M${x-8} ${y}h16l-8 15z" fill="${['#0b4f8a','#e8b04a','#a3324a'][k]}"/>`).join('')}
+  ${mens(56,68,BLAUW[2],1,[[42,88,26,84,24,72]],0)}<path d="M17 54h14l-2 19H19z" fill="#a3324a"/>
+  ${mens(126,66,BLAUW[0],2,[[140,86,158,92,178,84]])}<path d="M174 62h15l-2 21h-11z" fill="#a3324a"/><path d="M174 62h15l-.500 5h-14z" fill="#fff"/>
+  ${mens(268,66,OKER,3,[[254,86,236,92,226,74],[282,86,290,104,284,118]])}`),
+12:doek('Een leerling zoekt, de tas ligt boven op de kluisjes. Twee andere leerlingen staan ernaast',`${VLOER}
+  <path d="M128 38h114v84H128z" fill="#7f9bb3"/><path d="M166 38v84M204 38v84M128 80h114" stroke="#dce7f1" stroke-width="3"/><path d="M158 56v8M196 56v8M234 56v8M158 98v8M196 98v8M234 98v8" stroke="#1c2836" stroke-width="3" stroke-linecap="round"/>
+  <path d="M174 12q9-12 18 0" fill="none" stroke="#7a2438" stroke-width="4"/><rect x="160" y="10" width="46" height="28" rx="8" fill="#a3324a"/><rect x="169" y="21" width="28" height="13" rx="3" fill="#7a2438"/>
+  ${mens(38,62,BLAUW[1],1,[[24,82,16,100,22,116]],0)}${mens(92,66,BLAUW[0],0,[[106,86,112,104,106,118]])}
+  ${mens(300,66,OKER,2,[[286,86,270,72,282,56],[314,86,322,104,316,118]])}`),
+13:doek('Een docent staat voor de klas, drie leerlingen zitten aan een tafel',`${VLOER}
+  <rect x="176" y="8" width="150" height="74" rx="3" fill="#3f6b57" stroke="#a67c52" stroke-width="5"/><path d="M190 24h44M190 38h30" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".85"/>
+  ${mens(278,46,OKER,3,[[264,66,248,58,246,42],[292,66,306,58,308,42]])}<path d="M270 55l8 12 8-12" fill="#fff"/><path d="M278 64l4 6-4 22-4-22z" fill="#2c3e57"/><path d="M232 104h94v31h-94z" fill="#a67c52"/><path d="M228 99h102v7H228z" fill="#7f5d3b"/><rect x="296" y="90" width="24" height="9" rx="2" fill="#0b4f8a"/>
+  ${mens(32,82,BLAUW[1],1,[],0)}${mens(86,80,BLAUW[0],0)}${mens(140,82,BLAUW[2],2)}<path d="M4 116h164v9H4z" fill="#a67c52"/>${wolk(94,6,58,30,92,42,krabbel(103,22))}`),
+15:doek('Gymzaal: een leerling loopt naar een team van drie leerlingen',`
+  <path d="M-500 112h1360v23H-500z" fill="#d9b68a"/><path d="M-500 124h1360" stroke="#fff" stroke-width="2.500"/><path d="M262 0v112M346 0v112" stroke="#a67c52" stroke-width="6"/><path d="M262 12h84M262 26h84M262 40h84M262 54h84M262 68h84M262 82h84M262 96h84" stroke="#a67c52" stroke-width="4"/>
+  ${mens(38,62,BLAUW[0],2,[[24,82,16,100,22,116]])}${mens(88,58,BLAUW[0],1,[],0)}${mens(138,62,BLAUW[0],0,[[152,82,160,100,154,116]])}
+  ${[38,88,138].map((x,i)=>`<path d="M${x-10} ${[75,71,75][i]}v60M${x+10} ${[75,71,75][i]}v60" stroke="#fff" stroke-width="4"/>`).join('')}
+  ${mens(244,62,OKER,3,[[230,82,222,100,228,116],[258,82,266,100,260,116]],0)}<circle cx="190" cy="116" r="12" fill="#c8683a"/><path d="M178 116h24M190 104v24" stroke="#7a3a1c" stroke-width="1.800"/>`),
+16:doek('Een leerling achter het raam van een dichte deur, twee leerlingen staan voor de deur',`${VLOER}
+  <path d="M124 4h112v118H124z" fill="#7f5d3b"/><path d="M132 11h96v111h-96z" fill="#a67c52"/><rect x="146" y="20" width="68" height="62" rx="3" fill="#eef4f9"/><svg x="146" y="20" width="68" height="62" viewBox="146 20 68 62">${mens(180,64,OKER,3,[],0)}<circle cx="156" cy="66" r="6" fill="#e6b48c"/><circle cx="204" cy="66" r="6" fill="#e6b48c"/></svg><rect x="146" y="20" width="68" height="62" rx="3" fill="none" stroke="#7f5d3b" stroke-width="3"/><path d="M212 98h12" stroke="#1c2836" stroke-width="5" stroke-linecap="round"/>
+  ${mens(86,66,BLAUW[0],0,[[100,86,120,100,140,94]])}${mens(274,66,BLAUW[2],1,[[260,86,244,104,222,98]],0)}`),
+17:doek('Een klasgenoot met een nieuw kapsel, drie leerlingen kijken',`${VLOER}
+  ${mens(38,78,BLAUW[2],3,[[24,98,16,112,22,126]],0)}${mens(90,74,BLAUW[1],2)}${mens(142,78,BLAUW[0],1,[[156,98,174,94,190,80]])}
+  ${wolk(102,1,58,30,97,45,krabbel(111,17))}
+  ${mens(286,70,OKER,0,[[272,90,264,106,272,120],[300,90,308,106,300,120]])}<path d="M271 60c-5-22 0-40 17-42 14-1 20 14 14 42-2-6-4-9-6-11-8 2-14 0-18-5-2 6-5 9-7 16z" fill="#a3324a"/><path d="M279 38q2-11 10-13M290 40q0-8 5-11" stroke="#c9627a" stroke-width="2.500" fill="none" stroke-linecap="round"/>`),
+0:doek('Telefoon met een foto van een klasgenoot in de groepsapp',`
+  <rect x="112" y="8" width="136" height="160" rx="15" fill="#1c2836"/><rect x="118" y="15" width="124" height="150" rx="9" fill="#fff"/>
+  <path d="M118 24a9 9 0 0 1 9-9h106a9 9 0 0 1 9 9v9H118z" fill="#0b4f8a"/><text x="128" y="28.500" font-size="11" font-weight="700" fill="#fff">Groepsapp</text>
+  <rect x="126" y="40" width="86" height="84" rx="8" fill="#e8edf2"/><svg x="130" y="44" width="78" height="76" viewBox="141 34 78 76"><rect x="141" y="34" width="78" height="76" rx="5" fill="#c4d3df"/><g transform="translate(0 6)">${mens(180,88,OKER,0)}<path d="M171 73l7 3M189 73l-7 3" stroke="#3a2a20" stroke-width="2" stroke-linecap="round"/><ellipse cx="180" cy="82" rx="4.500" ry="3" fill="#1d1a1a"/></g></svg>
+  <rect x="256" y="42" width="70" height="26" rx="9" fill="#fff"/><path d="M266 51h50M266 59h32" stroke="#a9b7c5" stroke-width="4" stroke-linecap="round"/>
+  <rect x="34" y="70" width="70" height="26" rx="9" fill="#fff"/><path d="M44 79h44M44 87h28" stroke="#a9b7c5" stroke-width="4" stroke-linecap="round"/>`),
+10:doek('Drie leerlingen aan een tafel met een lege stoel, een vierde leerling staat ernaast',`
+  <path d="M-500 122h1360v13H-500z" fill="#c4d3df"/>
+  ${mens(72,60,BLAUW[0],0,[[58,80,50,96,66,99]])}${mens(122,60,BLAUW[1],1,[[136,80,144,96,128,99]],0)}${mens(172,60,BLAUW[2],2,[[186,80,196,94,212,90]])}
+  <path d="M208 74h30v26h-30z" fill="none" stroke="#7a5a3c" stroke-width="5" stroke-linejoin="round"/><path d="M203 104h40v6h-40z" fill="#7a5a3c"/><path d="M208 110v20M238 110v20" stroke="#7a5a3c" stroke-width="5"/>
+  <path d="M34 98h164v9H34z" fill="#a67c52"/><path d="M46 107v25M186 107v25" stroke="#7f5d3b" stroke-width="7"/>
+  <rect x="88" y="88" width="16" height="10" rx="2" fill="#fff"/><rect x="146" y="84" width="8" height="14" rx="2" fill="#fff"/>
+  ${mens(288,48,OKER,3,[[274,68,266,86,280,90],[302,68,310,86,296,90]],0)}<rect x="262" y="88" width="52" height="6" rx="2" fill="#fff"/><path d="M272 88v-8h12v8zM292 88a7 7 0 0 1 14 0z" fill="#7f9bb3"/>`),
+14:doek('Twee leerlingen gooien een etui over, een derde leerling ertussen reikt ernaar',`
+  <path d="M-500 122h1360v13H-500z" fill="#c4d3df"/>
+  <path d="M88 40Q180-14 272 40" fill="none" stroke="#7f9bb3" stroke-width="2.500" stroke-dasharray="5 7" stroke-linecap="round"/>
+  ${mens(62,66,BLAUW[0],0,[[76,86,92,72,90,50],[48,86,38,102,44,116]])}
+  ${mens(298,66,BLAUW[2],2,[[284,86,268,72,270,50],[312,86,322,102,316,116]],0)}
+  ${mens(172,74,OKER,3,[[186,94,200,72,202,46],[158,94,146,110,152,122]])}
+  <g transform="rotate(14 222 20)"><rect x="200" y="11" width="46" height="18" rx="6" fill="#a3324a"/><path d="M205 17h34" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><circle cx="241" cy="17" r="2.500" fill="#fff"/></g>`)
+};
+
+const SOORT=['Zonder keuzes van anderen','Anderen doen mee','Anderen keuren af'];
+const VERDELING=[[0,1,2,5],[1,1,1,5],[0,2,1,5],[0,0,2,6],[1,0,1,6],[0,0,1,7]];
+const soortVan=(item,versie)=>(item%3+versie)%3;
+
+const rnd=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const nl=(x,teken)=>{const s=Math.abs(x).toFixed(2).replace('.',','),nul=s==='0,00';return(nul?'':x<0?'−':teken?'+':'')+s};
+const app=document.getElementById('app'),$=i=>document.getElementById(i);
+const toon=(h,soort='')=>{app.className=soort?'vol':'';document.body.style.background=soort==='splash'?'#06172b':'#fff';app.innerHTML=h;scrollTo(0,0);const k=app.querySelector('h1,.situatie:not(.weg)');if(k){k.tabIndex=-1;k.focus({preventScroll:true})}};
+const vast=(alle,i,klas)=>alle.map((t,j)=>`<span class="${klas||''} ${j===i?'':'weg'}" ${j===i?'':'aria-hidden="true"'}>${t}</span>`).join('');
+let versie=rnd(3),leeftijd='';
+
+function plan(){
+  const reeks=q=>q.some((x,j)=>j>1&&x.s===q[j-1].s&&x.s===q[j-2].s);
+  const dichtbij=q=>{const plek=[];q.forEach((x,j)=>plek[x.i]=j);return LIJKT.some(g=>g.some((a,m)=>g.slice(m+1).some(b=>Math.abs(plek[a]-plek[b])<4)))};
+  let r;do r=mix(SITUATIES.map((_,i)=>({i,s:soortVan(i,versie)})));while(dichtbij(r)||reeks(r));
+  const v=[null,mix(VERDELING),mix(VERDELING).map(a=>[...a].reverse())];
+  return r.map(x=>({...x,groep:x.s?v[x.s].pop():null}));
+}
+const DEUREN=(kader,persoon,open=4,nieuw=false)=>`<svg viewBox="${kader}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="nacht" x2="0" y2="1"><stop stop-color="#06172b"/><stop offset=".6" stop-color="#0e3f70"/></linearGradient><linearGradient id="licht" x2="0" y2="1"><stop stop-color="#fff3cf"/><stop offset="1" stop-color="#ffc65c"/></linearGradient><linearGradient id="val" x2="0" y2="1"><stop stop-color="#ffc65c" stop-opacity=".55"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></linearGradient></defs>
+  ${persoon?'<path d="M0 0h360v394H0z" fill="url(#nacht)"/><path d="M0 394h360v286H0z" fill="#081d35"/>':''}
+  ${[39,113,189,263].map((x,d)=>{const aan=d<open,zwaai=nieuw&&d===open-1,paneel=`<path d="M${x} 236h58v158H${x}z" fill="#174a7c"/><path d="M${x+9} 247h40v58H${x+9}zM${x+9} 318h40v64H${x+9}z" fill="#103a63"/><circle cx="${x+51}" cy="312" r="3.500" fill="#ffc65c"/>`;
+    return`<path d="M${x-7} 229h72v165h-72z" fill="#04101f"/>${aan?`<g class="deur ${zwaai?'nieuw':''}"><path d="M${x} 236h58v158H${x}z" fill="url(#licht)"/><path d="M${x} 394h58L${180+(x-122)*2.1} 680H${180+(x-180)*2.1}z" fill="url(#val)"/></g>`:`${paneel}<path d="M${x} 392h58v3H${x}z" fill="#ffc65c" opacity=".7"/>`}${zwaai?`<g class="zwaai" style="transform-origin:${x}px 315px">${paneel}</g>`:''}`}).join('')}
+  ${persoon?'<g fill="#04101f"><path d="M130 680c-2-160 8-204 32-210h36c24 6 34 50 32 210z"/><rect x="171" y="448" width="18" height="28" rx="6"/><ellipse cx="180" cy="428" rx="25" ry="29"/></g><path d="M157 418c4-20 42-20 46 0M138 512c2-22 10-38 24-42M222 512c-2-22-10-38-24-42" fill="none" stroke="#ffd98a" stroke-width="2.500" stroke-linecap="round" opacity=".8"/>':''}</svg>`;
+const kop=(t,open,nieuw)=>`<div class="kop"><h1>${t}</h1>${DEUREN('0 222 360 124',false,open,nieuw)}</div>`;
+function begin(){
+  toon(`<div class="splash">${DEUREN('0 0 360 680',true)}<h1>Wat zou<br>jij doen?</h1><div class="voet"><button class="hoofd geel" id="open">Start</button><p>Gemaakt door J.T. Bergstra</p></div></div>`,'splash');
+  $('open').addEventListener('click',()=>matchMedia('(prefers-reduced-motion:reduce)').matches?uitleg():tunnel());
+}
+function tunnel(){
+  toon(`<div class="splash tunnel" aria-hidden="true">${Array.from({length:9},(_,k)=>`<i class="poort" style="--k:${k};--c:${k%2?'#0b2d52':'#114577'}"></i>`).join('')}<i class="poort eind"></i>${Array.from({length:16},(_,k)=>`<b style="--h:${k*22.5+7}deg;--w:${(k*7%16)*.13}s"></b>`).join('')}
+  <svg class="loper" viewBox="0 0 120 380"><g fill="#04101f"><path class="been" d="M30 215h28l-3 150q-1 8-12 8h-9q-6 0-5-8z"/><path class="been twee" d="M62 215h28l1 150q1 8-5 8h-9q-11 0-12-8z"/><path d="M20 236c-6-120 0-180 24-186h32c24 6 30 66 24 186q-40 10-80 0z"/><rect x="51" y="28" width="18" height="28" rx="6"/><ellipse cx="60" cy="30" rx="22" ry="27"/></g><path d="M39 22c4-22 38-22 42 0M19 104c2-32 8-48 22-53M101 104c-2-32-8-48-22-53" fill="none" stroke="#ffd98a" stroke-width="2.500" stroke-linecap="round"/></svg><i class="wit"></i></div>`,'splash');
+  let klaar=false;const door=()=>{if(!klaar){klaar=true;clearTimeout(t);uitleg()}},t=setTimeout(door,3300);
+  app.firstElementChild.addEventListener('click',door);
+}
+function uitleg(){
+  toon(`${kop('Wat zou jij doen?',0)}<div class="vel"><p>Je leest 18 korte situaties. Kies steeds wat jij echt zou doen. Er zijn geen foute antwoorden.</p><p>Soms zie je ook wat andere deelnemers kozen.</p><p>Duur: ongeveer 5 minuten.</p>
+  <div><h3 id="lt" style="margin-bottom:7px">Leeftijd</h3><div class="lf" role="radiogroup" aria-labelledby="lt">${[12,13,14,15,16,17,18].map(n=>`<button role="radio" aria-checked="${String(n)===leeftijd}" data-l="${n}">${n}</button>`).join('')}</div></div>
+  <div class="onder"><p class="fout" id="fout" role="alert"></p><button class="hoofd" id="go">Verder</button></div></div>`,'vel');
+  const kn=[...app.querySelectorAll('.lf button')];
+  kn.forEach(b=>b.addEventListener('click',()=>{leeftijd=b.dataset.l;kn.forEach(x=>x.setAttribute('aria-checked',x===b));$('fout').textContent=''}));
+  $('go').addEventListener('click',()=>{if(!leeftijd){$('fout').textContent='Kies eerst je leeftijd.';return}vraag(plan(),0,[])});
+}
+const strook=(g,k)=>{if(!g)return'<span class="strook"></span>';const n=g[k];
+  return`<span class="strook aan"><i style="width:${n*12.5}%"></i><em>${n?`${n} van de 8 deelnemers ${n===1?'koos':'kozen'} dit`:'Niemand koos dit'}</em></span>`};
+const DEURNA={5:1,9:2,14:3};
+function pauze(d,verder){
+  toon(`<div class="splash pauze">${DEUREN('0 0 360 680',true,d,true)}${d===2?'<h1 class="half">Je bent op de helft</h1>':`<h1 class="sr">Deur ${d} van 4 is open</h1>`}</div>`,'splash');
+  let klaar=false;const door=()=>{if(!klaar){klaar=true;clearTimeout(t);verder()}},t=setTimeout(door,d===2?2400:1900);
+  app.firstElementChild.addEventListener('click',door);
+}
+function vraag(p,n,uit){
+  if(n===p.length)return einde(uit);
+  const{i,groep}=p[n];let gekozen=null;
+  const alle=SITUATIES.flatMap(s=>s[1]);
+  toon(`<div class="breed"><div class="stand seg"><span class="sr">${n+1} van ${p.length}</span>${p.map((_,j)=>`<i class="${j<=n?'v':''}"></i>`).join('')}</div>${BEELD[i]}</div><div class="vel kaart">
+  <div class="vast">${vast(SITUATIES.map(s=>s[0]),i,'situatie')}</div>
+  <div><p class="vraag" id="vr">Wat doe jij?</p>
+  <div class="keuzes" role="radiogroup" aria-labelledby="vr">${VOLGORDE[i].map(k=>`<button class="keuze" role="radio" aria-checked="false" data-k="${k}"><span class="antw"><span class="rond"></span><span class="tekst">${vast(alle,i*4+k)}</span></span>${strook(groep,k)}</button>`).join('')}</div></div>
+  <div class="onder"><button class="hoofd" id="ok" disabled>Volgende</button></div></div>`,'vel');
+  const kn=[...app.querySelectorAll('.keuze')];
+  kn.forEach(b=>b.addEventListener('click',()=>{gekozen=+b.dataset.k;kn.forEach(x=>x.setAttribute('aria-checked',x===b));$('ok').disabled=false;$('ok').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
+  $('ok').addEventListener('click',()=>{const u=[...uit,{...p[n],score:gekozen}],d=DEURNA[n+1],verder=()=>vraag(p,n+1,u);d?pauze(d,verder):verder()});
+}
+function einde(uit){
+  const per=[0,1,2].map(s=>uit.filter(x=>x.s===s).map(x=>x.score)),g=per.map(mean),d1=g[1]-g[0],d2=g[2]-g[0];
+  const rij=s=>`<tr><td>${SOORT[s]}</td><td class="r">${per[s].join(' ')}</td><td><b>${nl(g[s])}</b></td></tr>`;
+  const zin=(d,op,neer)=>Math.abs(d)<.005?'Geen verschil.':d>0?op:neer;
+  const op=[...uit].sort((a,b)=>a.i-b.i);
+  toon(`${kop('Klaar, dank je wel',4,true)}<div class="vel">
+  <p>Dit onderzoek gaat over de vraag of jongeren hun reactie aanpassen aan de keuzes van leeftijdsgenoten. De keuzes van de eerdere deelnemers hoorden bij het onderzoek en lagen vooraf vast. Het waren geen echte antwoorden.</p>
+  <section class="test"><div><p class="merk">Alleen in de testversie. Leeftijd ${leeftijd}, versie ${'ABC'[versie]}</p><h2>Zo ontstaat de score</h2></div>
+  <p>Elke reactie heeft een score: 0 ertegenin gaan, 1 niets doen, 2 stilzwijgend meegaan, 3 zelf meedoen.</p>
+  <table><thead><tr><th>Soort situatie</th><th>Scores</th><th>Gemiddeld</th></tr></thead><tbody>${rij(1)}${rij(0)}${rij(2)}</tbody></table>
+  <div class="som"><h3>4.1 Eerder meedoen als anderen meedoen?</h3><p>Anderen doen mee min zonder keuzes van anderen</p><p class="uit" id="d1">${nl(g[1])} − ${nl(g[0])} = ${nl(d1,1)}</p><p>${zin(d1,'Boven 0: deed eerder mee dan zonder keuzes van anderen.','Onder 0: deed juist minder mee dan zonder keuzes van anderen.')}</p></div>
+  <div class="som"><h3>4.2 Eerder ertegenin als anderen het afkeuren?</h3><p>Anderen keuren af min zonder keuzes van anderen</p><p class="uit" id="d2">${nl(g[2])} − ${nl(g[0])} = ${nl(d2,1)}</p><p>${zin(d2,'Boven 0: ging juist minder tegen het gedrag in.','Onder 0: ging eerder tegen het gedrag in.')}</p></div>
+  <p>Eén persoon zegt weinig. Voor de deelvraag tellen de gemiddelden van alle deelnemers samen.</p>
+  <details><summary>Alle 18 situaties met scores (versie ${'ABC'[versie]})</summary>${op.map(x=>`<div class="item"><p>${x.i+1}. ${SITUATIES[x.i][0]}</p><small>${SOORT[x.s]}${x.groep?`: ${x.groep.map((n,k)=>`${n}× score ${k}`).join(', ')}`:''}</small><ol>${SITUATIES[x.i][1].map((t,k)=>`<li class="${k===x.score?'k':''}"><span>${k}</span><span>${t}${k===x.score?' (gekozen)':''}</span></li>`).join('')}</ol></div>`).join('')}</details>
+  <button class="tweede" id="weer">Opnieuw, met versie ${'ABC'[(versie+1)%3]}</button></section></div>`,'vel');
+  $('weer').addEventListener('click',()=>{versie=(versie+1)%3;begin()});
+}
+begin();
+}
+</script></body></html>
