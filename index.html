@@ -66,8 +66,6 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,t
 .som{background:var(--vlak);border-radius:8px;padding:14px;display:grid;gap:6px}.som .uit{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
 details{border-top:1px solid var(--lijn)}summary{font-weight:700;min-height:50px;padding:13px 0;cursor:pointer}
 .item{border-top:1px solid var(--lijn);padding:14px 0;display:grid;gap:6px;font-size:16px}.item ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}.item li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:3px 6px;border-radius:5px}.item li.k{background:#dbe9f5;font-weight:700}.item small{font-size:14px;color:var(--grijs)}
-.vel{padding-bottom:68px}.splash .voet{bottom:68px}
-@media(max-height:700px){.beeld{height:clamp(56px,calc(16vh - 44px),82px)}.vel{gap:8px;padding-top:12px}.keuzes{gap:8px}}
 </style></head><body><main id="app"></main>
 <script>
 {
@@ -231,7 +229,7 @@ function tunnel(){
   app.firstElementChild.addEventListener('click',door);
 }
 function uitleg(){
-  toon(`${kop('Wat zou jij doen?',0)}<div class="vel"><p>Je leest 18 korte situaties. Kies steeds wat jij echt zou doen. Er zijn geen foute antwoorden.</p><p>Soms zie je ook wat andere deelnemers kozen.</p><p>Duur: ongeveer 5 minuten.</p>
+  toon(`${kop('Wat zou jij doen?',0)}<div class="vel"><p>Je leest 18 korte situaties. Kies steeds wat jij echt zou doen. Er zijn geen foute antwoorden.</p><p>Lees ze goed en vul het serieus in. Alleen dan is het onderzoek bruikbaar.</p><p>Soms zie je ook wat andere deelnemers kozen.</p><p>Duur: ongeveer 5 minuten.</p>
   <div><h3 id="lt" style="margin-bottom:7px">Leeftijd</h3><div class="lf" role="radiogroup" aria-labelledby="lt">${[12,13,14,15,16,17,18].map(n=>`<button role="radio" aria-checked="${String(n)===leeftijd}" data-l="${n}">${n}</button>`).join('')}</div></div>
   <div class="onder"><p class="fout" id="fout" role="alert"></p><button class="hoofd" id="go">Verder</button></div></div>`,'vel');
   const kn=[...app.querySelectorAll('.lf button')];
