@@ -239,7 +239,7 @@ function pauze(d,verder){
 }
 function vraag(p,n,uit){
   if(n===p.length)return einde(uit);
-  const{i,groep}=p[n];let gekozen=null;
+  const{i,groep}=p[n],start=Date.now();let gekozen=null;
   const alle=SITUATIES.flatMap(s=>s[1]);
   toon(`<div class="breed"><div class="stand seg"><span class="sr">${n+1} van ${p.length}</span>${p.map((_,j)=>`<i class="${j<=n?'v':''}"></i>`).join('')}</div>${BEELD[i]}</div><div class="vel kaart">
   <div class="vast">${vast(SITUATIES.map(s=>s[0]),i,'situatie')}</div>
@@ -248,7 +248,7 @@ function vraag(p,n,uit){
   <div class="onder"><button class="hoofd" id="ok" disabled>Volgende</button></div></div>`,'vel');
   const kn=[...app.querySelectorAll('.keuze')];
   kn.forEach(b=>b.addEventListener('click',()=>{gekozen=+b.dataset.k;kn.forEach(x=>x.setAttribute('aria-checked',x===b));$('ok').disabled=false;$('ok').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
-  $('ok').addEventListener('click',()=>{const u=[...uit,{...p[n],score:gekozen}],d=DEURNA[n+1],verder=()=>vraag(p,n+1,u);d?pauze(d,verder):verder()});
+  $('ok').addEventListener('click',()=>{const u=[...uit,{...p[n],score:gekozen,ms:Math.max(0,Date.now()-start)}],d=DEURNA[n+1],verder=()=>vraag(p,n+1,u);d?pauze(d,verder):verder()});
 }
 const SCORES_ADRES='https://script.google.com/macros/s/AKfycbypKlqqRr7tBXb4jeMUlCL2TcRtmnU_vd5Lzvj6aDCIxCOmj6yhsJPs9CImphpLinaqLQ/exec';
 const eerder=()=>{try{return localStorage.getItem('gedaan')==='1'}catch{return false}};
@@ -258,7 +258,7 @@ function vraagVersie(){
 }
 function bewaar(op){
   const el=$('opslag'),abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%32]).join('');
-  const tekst=JSON.stringify({code,leeftijd,versie:'ABC'[versie],antwoorden:op.map(x=>x.score).join(''),herhaling:eerder()});
+  const tekst=JSON.stringify({code,leeftijd,versie:'ABC'[versie],antwoorden:op.map(x=>x.score).join(''),herhaling:eerder(),duur:Math.round(op.reduce((a,x)=>a+x.ms,0)/1000)});
   try{localStorage.setItem('gedaan','1')}catch{}
   const stuur=async()=>{
     el.textContent='Je antwoorden worden opgeslagen. Laat deze pagina nog even open.';
