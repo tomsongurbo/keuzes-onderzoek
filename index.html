@@ -60,7 +60,7 @@ main.vol{padding:0;gap:0}
 @media(max-width:374px){.antw{font-size:16px;gap:8px}.strook{padding-left:40px}}
 .keuze[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}.keuze[aria-checked=true] .rond{border:6px solid var(--ink)}
 .tekst{display:grid;align-items:center}.tekst>*{grid-area:1/1}
-.slot{display:flex;flex-direction:column;background:#081d35}.splash.slot svg{top:-100px}.splash.slot h1{position:relative;left:auto;top:auto;margin:24px 24px 150px;font-size:clamp(32px,5.4vh,42px);line-height:1}
+.slot{display:flex;flex-direction:column;background:#081d35}.splash.slot h1{position:relative;left:auto;top:auto;margin:24px 24px 150px;font-size:clamp(32px,5.4vh,42px);line-height:1}
 .kaartje{position:relative;margin:auto 14px 14px;background:#fff;color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:11px;line-height:1.4}#opslag{font-weight:700;color:var(--blauw)}#sluit{margin-top:3px}
 </style></head><body><main id="app"></main>
 <script>
@@ -274,7 +274,7 @@ function bewaar(op){
 }
 function einde(uit){
   const op=[...uit].sort((a,b)=>a.i-b.i);
-  toon(`<div class="splash slot">${DEUREN('0 0 360 680',2,4,true)}<h1>Klaar,<br>dank je wel</h1><div class="kaartje"><p>Met dit onderzoek kijken we of jongeren zich laten beïnvloeden door wat anderen kiezen.</p><p>De keuzes van andere deelnemers die je zag, waren verzonnen. Dat hoorde bij het onderzoek.</p><p>Vertel dit nog niet aan anderen die de test nog gaan doen.</p><p id="opslag" role="status"></p><button class="hoofd" id="sluit" hidden>Sluiten</button></div></div>`,'splash');
+  toon(`<div class="splash slot">${DEUREN('0 120 360 680',2,4,true).replace('xMidYMid','xMidYMin')}<h1>Klaar,<br>dank je wel</h1><div class="kaartje"><p>Met dit onderzoek kijken we of jongeren zich laten beïnvloeden door wat anderen kiezen.</p><p>De keuzes van andere deelnemers die je zag, waren verzonnen. Dat hoorde bij het onderzoek.</p><p>Vertel dit nog niet aan anderen die de test nog gaan doen.</p><p id="opslag" role="status"></p><button class="hoofd" id="sluit" hidden>Sluiten</button></div></div>`,'splash');
   $('sluit').addEventListener('click',()=>{window.close();setTimeout(()=>{app.querySelector('.kaartje').innerHTML='<p role="status"><b>Je kunt deze pagina nu sluiten.</b></p>'},300)});
   bewaar(op);
 }
