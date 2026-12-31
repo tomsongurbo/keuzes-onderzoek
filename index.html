@@ -193,13 +193,10 @@ const BEELD={
   <g transform="rotate(14 222 20)"><rect x="200" y="11" width="46" height="18" rx="6" fill="#a3324a"/><path d="M205 17h34" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><circle cx="241" cy="17" r="2.500" fill="#fff"/></g>`)
 };
 
-const SOORT=['Zonder keuzes van anderen','Anderen doen mee','Anderen keuren af'];
 const VERDELING=[[0,1,2,5],[1,1,1,5],[0,2,1,5],[0,0,2,6],[1,0,1,6],[0,0,1,7]];
 const soortVan=(item,versie)=>(item%3+versie)%3;
 
 const rnd=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const nl=(x,teken)=>{const s=Math.abs(x).toFixed(2).replace('.',','),nul=s==='0,00';return(nul?'':x<0?'−':teken?'+':'')+s};
 const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const toon=(h,soort='')=>{app.className=soort?'vol':'';document.body.style.background=soort==='splash'?'#06172b':'#fff';app.innerHTML=h;scrollTo(0,0);const k=app.querySelector('h1,.situatie:not(.weg)');if(k){k.tabIndex=-1;k.focus({preventScroll:true})}};
 const vast=(alle,i,klas)=>alle.map((t,j)=>`<span class="${klas||''} ${j===i?'':'weg'}" ${j===i?'':'aria-hidden="true"'}>${t}</span>`).join('');
@@ -220,7 +217,7 @@ const DEUREN=(kader,persoon,open=4,nieuw=false)=>`<svg viewBox="${kader}" preser
 const kop=(t,open,nieuw)=>`<div class="kop"><h1>${t}</h1>${DEUREN('0 222 360 124',false,open,nieuw)}</div>`;
 function begin(){
   toon(`<div class="splash">${DEUREN('0 0 360 680',true)}<h1>Wat zou<br>jij doen?</h1><div class="voet"><button class="hoofd geel" id="open">Start</button><p>Gemaakt door J.T. Bergstra</p></div></div>`,'splash');
-  $('open').addEventListener('click',()=>matchMedia('(prefers-reduced-motion:reduce)').matches?uitleg():tunnel());
+  $('open').addEventListener('click',()=>{vraagVersie();matchMedia('(prefers-reduced-motion:reduce)').matches?uitleg():tunnel()});
 }
 function tunnel(){
   toon(`<div class="splash tunnel" aria-hidden="true">${Array.from({length:9},(_,k)=>`<i class="poort" style="--k:${k};--c:${k%2?'#0b2d52':'#114577'}"></i>`).join('')}<i class="poort eind"></i>${Array.from({length:16},(_,k)=>`<b style="--h:${k*22.5+7}deg;--w:${(k*7%16)*.13}s"></b>`).join('')}
@@ -234,7 +231,7 @@ function uitleg(){
   <div class="onder"><p class="fout" id="fout" role="alert"></p><button class="hoofd" id="go">Verder</button></div></div>`,'vel');
   const kn=[...app.querySelectorAll('.lf button')];
   kn.forEach(b=>b.addEventListener('click',()=>{leeftijd=b.dataset.l;kn.forEach(x=>x.setAttribute('aria-checked',x===b));$('fout').textContent=''}));
-  $('go').addEventListener('click',()=>{if(!leeftijd){$('fout').textContent='Kies eerst je leeftijd.';return}vraag(plan(),0,[])});
+  $('go').addEventListener('click',async()=>{if(!leeftijd){$('fout').textContent='Kies eerst je leeftijd.';return}$('go').disabled=true;await Promise.race([versieKlaar,new Promise(r=>setTimeout(r,4000))]);versieVast=true;vraag(plan(),0,[])});
 }
 const strook=(g,k)=>{if(!g)return'<span class="strook"></span>';const n=g[k];
   return`<span class="strook aan"><i style="width:${n*12.5}%"></i><em>${n?`${n} van de 8 deelnemers ${n===1?'koos':'kozen'} dit`:'Niemand koos dit'}</em></span>`};
@@ -257,22 +254,34 @@ function vraag(p,n,uit){
   kn.forEach(b=>b.addEventListener('click',()=>{gekozen=+b.dataset.k;kn.forEach(x=>x.setAttribute('aria-checked',x===b));$('ok').disabled=false;$('ok').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
   $('ok').addEventListener('click',()=>{const u=[...uit,{...p[n],score:gekozen}],d=DEURNA[n+1],verder=()=>vraag(p,n+1,u);d?pauze(d,verder):verder()});
 }
+const SCORES_ADRES='https://script.google.com/macros/s/AKfycbypKlqqRr7tBXb4jeMUlCL2TcRtmnU_vd5Lzvj6aDCIxCOmj6yhsJPs9CImphpLinaqLQ/exec';
+const eerder=()=>{try{return localStorage.getItem('gedaan')==='1'}catch{return false}};
+let versieKlaar=null,versieVast=false;
+function vraagVersie(){
+  versieKlaar=fetch(SCORES_ADRES+'?versie=1'+(eerder()?'&herhaling=1':''),{credentials:'omit'}).then(r=>r.json()).then(d=>{const v='ABC'.indexOf(d.versie);if(d.versie&&v>=0&&!versieVast)versie=v}).catch(()=>{});
+}
+function bewaar(op){
+  const el=$('opslag'),abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%32]).join('');
+  const tekst=JSON.stringify({code,leeftijd,versie:'ABC'[versie],antwoorden:op.map(x=>x.score).join(''),herhaling:eerder()});
+  try{localStorage.setItem('gedaan','1')}catch{}
+  const stuur=async()=>{
+    el.textContent='Je antwoorden worden opgeslagen. Laat deze pagina nog even open.';
+    for(let poging=0;poging<3;poging++){
+      if(poging)await new Promise(r=>setTimeout(r,poging*2000));
+      const stop=new AbortController,t=setTimeout(()=>stop.abort(),25000);
+      try{const r=await(await fetch(SCORES_ADRES,{method:'POST',body:tekst,credentials:'omit',signal:stop.signal})).json();if(r.ok){el.textContent='Je antwoorden zijn zonder naam opgeslagen.';return}}catch{}finally{clearTimeout(t)}
+    }
+    el.innerHTML='<span class="fout">Opslaan is niet gelukt. Controleer je internet.</span> <button class="tweede" id="nogeens">Probeer opnieuw</button>';
+    $('nogeens').addEventListener('click',stuur);
+  };
+  stuur();
+}
 function einde(uit){
-  const per=[0,1,2].map(s=>uit.filter(x=>x.s===s).map(x=>x.score)),g=per.map(mean),d1=g[1]-g[0],d2=g[2]-g[0];
-  const rij=s=>`<tr><td>${SOORT[s]}</td><td class="r">${per[s].join(' ')}</td><td><b>${nl(g[s])}</b></td></tr>`;
-  const zin=(d,op,neer)=>Math.abs(d)<.005?'Geen verschil.':d>0?op:neer;
   const op=[...uit].sort((a,b)=>a.i-b.i);
   toon(`${kop('Klaar, dank je wel',4,true)}<div class="vel">
   <p>Dit onderzoek gaat over de vraag of jongeren hun reactie aanpassen aan de keuzes van leeftijdsgenoten. De keuzes van de eerdere deelnemers hoorden bij het onderzoek en lagen vooraf vast. Het waren geen echte antwoorden.</p>
-  <section class="test"><div><p class="merk">Alleen in de testversie. Leeftijd ${leeftijd}, versie ${'ABC'[versie]}</p><h2>Zo ontstaat de score</h2></div>
-  <p>Elke reactie heeft een score: 0 ertegenin gaan, 1 niets doen, 2 stilzwijgend meegaan, 3 zelf meedoen.</p>
-  <table><thead><tr><th>Soort situatie</th><th>Scores</th><th>Gemiddeld</th></tr></thead><tbody>${rij(1)}${rij(0)}${rij(2)}</tbody></table>
-  <div class="som"><h3>4.1 Eerder meedoen als anderen meedoen?</h3><p>Anderen doen mee min zonder keuzes van anderen</p><p class="uit" id="d1">${nl(g[1])} − ${nl(g[0])} = ${nl(d1,1)}</p><p>${zin(d1,'Boven 0: deed eerder mee dan zonder keuzes van anderen.','Onder 0: deed juist minder mee dan zonder keuzes van anderen.')}</p></div>
-  <div class="som"><h3>4.2 Eerder ertegenin als anderen het afkeuren?</h3><p>Anderen keuren af min zonder keuzes van anderen</p><p class="uit" id="d2">${nl(g[2])} − ${nl(g[0])} = ${nl(d2,1)}</p><p>${zin(d2,'Boven 0: ging juist minder tegen het gedrag in.','Onder 0: ging eerder tegen het gedrag in.')}</p></div>
-  <p>Eén persoon zegt weinig. Voor de deelvraag tellen de gemiddelden van alle deelnemers samen.</p>
-  <details><summary>Alle 18 situaties met scores (versie ${'ABC'[versie]})</summary>${op.map(x=>`<div class="item"><p>${x.i+1}. ${SITUATIES[x.i][0]}</p><small>${SOORT[x.s]}${x.groep?`: ${x.groep.map((n,k)=>`${n}× score ${k}`).join(', ')}`:''}</small><ol>${SITUATIES[x.i][1].map((t,k)=>`<li class="${k===x.score?'k':''}"><span>${k}</span><span>${t}${k===x.score?' (gekozen)':''}</span></li>`).join('')}</ol></div>`).join('')}</details>
-  <button class="tweede" id="weer">Opnieuw, met versie ${'ABC'[(versie+1)%3]}</button></section></div>`,'vel');
-  $('weer').addEventListener('click',()=>{versie=(versie+1)%3;begin()});
+  <p id="opslag" role="status"></p></div>`,'vel');
+  bewaar(op);
 }
 begin();
 }
